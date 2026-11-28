@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand">🌦️</div>
+      <h1>Live Weather Dashboard</h1>
+      <p>Real-time weather and a 5-day forecast</p>
+    </header>
+
+    <form id="searchForm" class="search-box">
+      <input id="cityInput" type="text" placeholder="Search a city (e.g. Pune)" autocomplete="off" aria-label="City name">
+      <button id="searchBtn" type="submit">Search</button>
+    </form>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section id="weatherContainer" class="hidden" aria-live="polite">
+      <article class="current-weather panel">
+        <div class="current-top">
+          <div>
+            <p class="eyebrow">CURRENT WEATHER</p>
+            <h2 id="cityName">—</h2>
+            <p id="description" class="description">—</p>
+          </div>
+          <img id="weatherIcon" src="" alt="Weather icon">
+        </div>
+        <div class="temperature-row">
+          <h3 id="temperature">—</h3>
+          <span id="unitLabel">°C</span>
+        </div>
+        <div class="details">
+          <div class="detail-card"><span>Feels like</span><strong id="feelsLike">—</strong></div>
+          <div class="detail-card"><span>Humidity</span><strong id="humidity">—</strong></div>
+          <div class="detail-card"><span>Wind</span><strong id="wind">—</strong></div>
+        </div>
+      </article>
+
+      <section class="forecast-section">
+        <div class="forecast-heading">
+          <h2>5-Day Forecast</h2>
+          <p>Daily outlook</p>
+        </div>
+        <div id="forecastContainer" class="forecast-grid"></div>
+      </section>
+    </section>
+    <footer>Powered by OpenWeather · Built with HTML, CSS &amp; JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
